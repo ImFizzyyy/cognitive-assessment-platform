@@ -1,261 +1,378 @@
 # Cognitive Assessment Platform
 
-A web-based cognitive assessment platform designed to digitize physician-supervised cognitive testing workflows and reduce reliance on traditional paper-based assessments.
+A full-stack web application designed to support physician-supervised cognitive assessments, patient management, and longitudinal assessment tracking.
 
-## Overview
+The project is being developed with input from a medical professional, with an emphasis on clinical usability, structured assessment workflows, and reliable patient data management.
 
-This project aims to provide a digital environment where healthcare professionals can administer cognitive assessments, review patient responses, record clinical observations, and track assessment history over time.
+## Current Features
 
-The platform follows a hybrid scoring approach:
+- Doctor dashboard
+- Patient registration and individual patient profiles
+- Persistent patient storage using PostgreSQL
+- REST API powered by FastAPI
+- Automatic database-generated patient IDs
+- Database-level duplicate patient detection
+- Patient archival through soft deletion
+- Automatic age calculation
+- Date of birth and age validation
+- Frontend and backend input validation
+- Responsive user interface
+- Interactive API documentation
 
-- Automatic scoring for tasks that can be reliably evaluated by the system
-- Physician review and score confirmation for tasks requiring clinical judgement
-- Final score calculation based on confirmed results
+## Planned Features
 
-The goal is to create an assessment assistant that improves convenience, reduces manual calculation errors, and supports long-term patient monitoring.
-
-## Objectives
-
-- Digitize paper-based cognitive assessment workflows
-- Improve convenience for physicians and patients
-- Reduce manual scoring and calculation errors
-- Store assessment history for longitudinal tracking
-- Support multimedia-based responses such as drawings and voice recordings
-- Provide structured reports for physician review
-
-## Features
-
-## Patient Management
-
-- Create and manage patient profiles
-- Store patient information and assessment history
-- Allow multiple assessments over time
-- Review previous assessment results
-
-Patient information may include:
-
-- Name
-- Date of birth
-- Age
-- Gender
-- Education level
-- Diagnosis information
-
-## Cognitive Assessment Modules
-
-The platform is designed to support multiple cognitive assessment sections.
-
-### Visuospatial / Executive Function
-
-Includes tasks such as:
-
-- Trail Making
-- Shape copying
-- Clock drawing
-
-The system can capture:
-
-- Patient drawings
-- Drawing process
-- Completion time
-- Errors and performance data
-
-Doctor review is supported for tasks requiring clinical judgement.
-
-### Naming
-
-Includes image-based naming tasks where patients identify presented objects.
-
-### Memory
-
-Includes:
-
-- Word encoding
-- Delayed recall
-
-The system supports:
-
-- Displaying memory items
-- Recording recall responses
-- Scoring free recall
-- Supporting physician review for cue-based responses
-
-### Attention
-
-Includes tasks such as:
-
-- Digit span forward
-- Digit span backward
-- Letter recognition tasks
-- Serial subtraction tasks
-
-### Language
-
-Includes:
-
-- Sentence repetition
-- Verbal fluency tasks
-
-The platform supports voice recording for physician review.
-
-### Abstraction
-
-Includes similarity reasoning tasks.
-
-### Orientation
-
-Includes assessment of:
-
-- Date
-- Month
-- Year
-- Day
-- Location
-- City
-
-## Scoring System
-
-The platform uses a human-in-the-loop scoring approach.
-
-Workflow:
-
-Patient completes assessment
-        ↓
-System generates automatic scores where possible
-        ↓
-Physician reviews responses and results
-        ↓
-Physician confirms or modifies scores
-        ↓
-Final scores are calculated
-        ↓
-Assessment report is generated
-
-The system does not replace clinical judgement. Physician review remains the final authority for tasks requiring interpretation.
-
-## Reports and Data Visualization
-
-The platform provides:
-
-- Patient assessment reports
-- Section-level scores
-- Overall assessment scores
-- Physician notes
-- Assessment history tracking
-- Performance trends over time
-
-Possible visualizations include:
-
-- Overall score progression
-- Section score comparisons
-- Longitudinal assessment trends
-
-## Multimedia Support
-
-The platform supports storing:
-
-- Patient drawings
-- Drawing process data
-- Voice recordings
-- Assessment-related files
-
-These materials allow physicians to review patient responses before confirming scores.
+- Patient search and filtering
+- Patient profile editing
+- Archived patient recovery
+- Doctor authentication and role-based authorization
+- Interactive cognitive assessment modules
+- Drawing capture and stroke replay
+- Audio recording and transcription
+- Automated scoring with physician review and overrides
+- Longitudinal assessment history and visualization
+- Report generation and export
+- Offline functionality and synchronization
+- Automated testing and additional security safeguards
 
 ## Technology Stack
 
-### Frontend
+| Component | Technology |
+|---|---|
+| Frontend | HTML, CSS, JavaScript |
+| Backend | Python, FastAPI |
+| Database | PostgreSQL |
+| Database Adapter | Psycopg 3 |
+| Data Validation | Pydantic |
+| Web Server | Uvicorn |
+| Environment Configuration | python-dotenv |
+| Version Control | Git, GitHub |
 
-- HTML
-- CSS
-- JavaScript
+## System Architecture
 
-### Backend
+```text
+Frontend (HTML, CSS, JavaScript)
+              ↕
+       HTTP / REST API
+              ↕
+           FastAPI
+              ↕
+           Psycopg
+              ↕
+          PostgreSQL
+```
 
-- Python
-- FastAPI (planned)
+The frontend communicates with the backend through REST API requests. FastAPI handles request validation and business logic, while PostgreSQL provides persistent storage and database-level integrity constraints.
 
-### Database
-
-- PostgreSQL (planned)
-
-### Storage
-
-The system is designed to store:
-
-- Patient records
-- Assessment results
-- Drawings
-- Voice recordings
-- Generated reports
+Frontend files are served directly through FastAPI, eliminating the need for a separate frontend development server.
 
 ## Project Structure
 
-frontend/
-├── pages/
-├── assessments/
-│   └── moca/
-│       ├── visuospatial/
-│       ├── naming/
-│       ├── memory/
-│       ├── attention/
-│       ├── language/
-│       ├── abstraction/
-│       ├── orientation/
-│       └── scoring/
-├── components/
-├── css/
-└── js/
+```text
+cognitive-assessment-platform/
+├── backend/
+│   ├── authentication/
+│   ├── database/
+│   │   ├── models/
+│   │   ├── database.py
+│   │   └── schema.sql
+│   ├── routes/
+│   ├── services/
+│   └── server.py
+├── frontend/
+│   ├── assessments/
+│   ├── assets/
+│   ├── components/
+│   ├── css/
+│   ├── js/
+│   └── pages/
+├── data/
+│   ├── database/
+│   ├── exports/
+│   └── uploads/
+├── tests/
+├── .env.example
+├── .gitignore
+├── requirements.txt
+├── LICENSE
+└── README.md
+```
 
-backend/
-├── routes/
-├── database/
-├── services/
-└── authentication/
+## Database Design
 
-data/
-├── uploads/
-├── exports/
-└── database/
+The current database contains a `patients` table with the following attributes:
 
-## Current Status
+| Attribute | Data Type | Description |
+|---|---|---|
+| id | BIGINT | Automatically generated primary key |
+| name | VARCHAR(255) | Patient's full name |
+| dob | DATE | Date of birth |
+| gender | VARCHAR(50) | Gender |
+| education | VARCHAR(100) | Education level |
+| diagnosis | TEXT | Optional existing diagnosis |
+| created_at | TIMESTAMPTZ | Registration timestamp |
+| archived_at | TIMESTAMPTZ | Archival timestamp |
 
-This project is currently under development.
+### Data Integrity
 
-Current development goals:
+- Patient IDs are generated automatically by PostgreSQL.
+- Patient age is calculated dynamically from the date of birth.
+- A partial unique index prevents duplicate active records based on normalized names and dates of birth.
+- Patient removal is implemented through soft deletion to preserve stored records.
+- Date of birth validation rejects future dates and dates exceeding the configured maximum human lifespan.
 
-- Design the digital assessment workflow
-- Build interactive assessment modules
-- Implement patient management
-- Develop physician review workflow
-- Implement scoring and reporting systems
+The current duplicate detection rule is intended for prototype development. A dedicated patient identification system will be required for clinical use.
 
-## Future Improvements
+## Installation
 
-Planned improvements include:
+### Prerequisites
 
-- Secure authentication system
-- Hospital-level user management
-- Offline-first support with synchronization
-- Database optimization
-- PDF report generation
-- Advanced data visualization
-- Speech-to-text assistance
-- Improved automated scoring methods
-- Expanded cognitive assessment modules
+- Python 3.12 or 3.13 recommended
+- PostgreSQL 17
+- Git
 
-## Development Considerations
+The following instructions are intended for local development, primarily on macOS.
 
-The platform is designed with a modular structure so additional assessment modules can be added in the future without redesigning the entire system.
+### 1. Clone the Repository
 
-Each assessment section is developed independently while sharing common components such as:
+Clone this repository using Git and navigate to the project root directory.
 
-- Patient management
-- Scoring logic
-- Reporting
-- Data storage
+### 2. Install PostgreSQL
 
-## Disclaimer
+For macOS users with Homebrew:
 
-This project is a software prototype designed to digitize cognitive assessment workflows based on standardized clinical assessments. It is not an official MoCA product or replacement for licensed MoCA administration.
+```bash
+brew install postgresql@17
+```
 
-Clinical use requires appropriate validation, authorization, and compliance with relevant medical software requirements.
+Start PostgreSQL:
+
+```bash
+brew services start postgresql@17
+```
+
+Add PostgreSQL to the current terminal's PATH:
+
+```bash
+export PATH="$(brew --prefix postgresql@17)/bin:$PATH"
+```
+
+Verify the installation:
+
+```bash
+psql --version
+```
+
+If PostgreSQL is already installed and running, skip this step.
+
+### 3. Create a Virtual Environment
+
+From the project root:
+
+```bash
+python3 -m venv .venv
+```
+
+Activate the virtual environment on macOS or Linux:
+
+```bash
+source .venv/bin/activate
+```
+
+On Windows PowerShell:
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+### 4. Install Dependencies
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+### 5. Configure PostgreSQL
+
+Connect to PostgreSQL using an administrator account:
+
+```bash
+psql postgres
+```
+
+Create a dedicated database user:
+
+```sql
+CREATE ROLE cognitive_app LOGIN;
+```
+
+Set a password:
+
+```sql
+\password cognitive_app
+```
+
+Create the application database:
+
+```sql
+CREATE DATABASE cognitive_assessment
+OWNER cognitive_app;
+```
+
+Exit PostgreSQL:
+
+```sql
+\q
+```
+
+If the database and user already exist, skip their creation.
+
+### 6. Configure Environment Variables
+
+Create a `.env` file using `.env.example` as a template:
+
+```bash
+cp .env.example .env
+```
+
+Configure the environment variables:
+
+```dotenv
+DB_HOST=127.0.0.1
+DB_PORT=5432
+DB_NAME=cognitive_assessment
+DB_USER=cognitive_app
+DB_PASSWORD=your_password
+```
+
+Replace `your_password` with your PostgreSQL password.
+
+The `.env` file contains private credentials and must not be committed to version control.
+
+### 7. Initialize the Database
+
+From the project root, execute the database schema:
+
+```bash
+psql -h 127.0.0.1 -U cognitive_app -d cognitive_assessment -W -v ON_ERROR_STOP=1 -f backend/database/schema.sql
+```
+
+Enter your PostgreSQL password when prompted.
+
+This initializes the patients table and its associated database constraints.
+
+If upgrading an existing prototype database containing duplicate active patients, resolve those duplicates before creating the unique index.
+
+### 8. Run the Application
+
+Ensure PostgreSQL is running and the Python virtual environment is activated.
+
+Start FastAPI:
+
+```bash
+python -m uvicorn backend.server:app --reload
+```
+
+Open the application in your browser:
+
+http://127.0.0.1:8000/app/pages/index.html
+
+A separate frontend server is not required.
+
+### 9. Verify the Installation
+
+Check the backend and database connection:
+
+http://127.0.0.1:8000/health
+
+Expected response:
+
+```json
+{
+    "server": "running",
+    "database": "connected"
+}
+```
+
+## API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/` | Application status |
+| GET | `/health` | Database connectivity check |
+| GET | `/patients` | Retrieve active patients |
+| GET | `/patients/{patient_id}` | Retrieve an individual active patient |
+| POST | `/patients` | Register a new patient |
+| DELETE | `/patients/{patient_id}` | Archive a patient |
+
+Interactive Swagger API documentation is available at:
+
+http://127.0.0.1:8000/docs
+
+### API Response Codes
+
+| Status Code | Description |
+|---|---|
+| 200 OK | Request completed successfully |
+| 201 Created | Patient registered successfully |
+| 204 No Content | Patient archived successfully |
+| 404 Not Found | Patient does not exist or is archived |
+| 409 Conflict | Duplicate active patient detected |
+| 422 Unprocessable Entity | Input validation failed |
+| 503 Service Unavailable | Database unavailable during health check |
+
+## Development Workflow
+
+### Starting the Development Environment
+
+On macOS with Homebrew, run:
+
+```bash
+brew services start postgresql@17
+source .venv/bin/activate
+python -m uvicorn backend.server:app --reload
+```
+
+Access the application at:
+
+http://127.0.0.1:8000/app/pages/index.html
+
+### Stopping the Development Environment
+
+Stop FastAPI by pressing `Ctrl + C` in the running terminal.
+
+Then stop PostgreSQL:
+
+```bash
+brew services stop postgresql@17
+```
+
+Optionally deactivate the Python virtual environment:
+
+```bash
+deactivate
+```
+
+Stopping the development services does not delete stored database records.
+
+## Development Status
+
+This project is currently under active development.
+
+The initial patient management system, REST API, database integration, duplicate detection, patient archival, and input validation have been implemented.
+
+Patient search, profile editing, authentication, cognitive assessment modules, physician review, and reporting remain under development.
+
+## Privacy and Clinical Disclaimer
+
+This application is a development prototype and has not been clinically validated. It is not intended to provide medical diagnoses or replace professional clinical judgment.
+
+It is not an official implementation of a standardized cognitive assessment instrument.
+
+Only fictional patient data should be used during development.
+
+Authentication, authorization, audit logging, secure data handling, and appropriate privacy safeguards must be implemented before handling real patient information.
+
+Database credentials, private patient records, recordings, database backups, and generated reports must not be committed to the public repository.
+
+## License
+
+See the [LICENSE](LICENSE) file for licensing information.
