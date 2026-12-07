@@ -1,3 +1,4 @@
+
 CREATE TABLE IF NOT EXISTS patients (
 
     id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
@@ -14,24 +15,25 @@ CREATE TABLE IF NOT EXISTS patients (
     diagnosis TEXT,
 
     created_at TIMESTAMPTZ NOT NULL
-        DEFAULT CURRENT_TIMESTAMP
+        DEFAULT CURRENT_TIMESTAMP,
+
+    archived_at TIMESTAMPTZ
 
 );
 
-INSERT INTO patients (
-    name,
-    dob,
-    gender,
-    education
+
+/* Update existing databases */
+
+ALTER TABLE patients
+ADD COLUMN IF NOT EXISTS archived_at TIMESTAMPTZ;
+
+
+/* Prevent duplicate active patients */
+
+CREATE UNIQUE INDEX IF NOT EXISTS
+    unique_active_patient_identity
+ON patients (
+    LOWER(TRIM(name)),
+    dob
 )
-VALUES
-    ('Demo Patient A', '1950-01-10',
-     'Male', 'Bachelor''s Degree'),
-
-    ('Demo Patient B', '1962-05-20',
-     'Female', 'High School'),
-
-    ('Demo Patient C', '1970-03-15',
-     'Male', 'Master''s Degree');
-
-SELECT * FROM patients;
+WHERE archived_at IS NULL;

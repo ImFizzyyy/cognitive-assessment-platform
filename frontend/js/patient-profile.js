@@ -3,8 +3,18 @@ const params = new URLSearchParams(window.location.search);
 
 const patientId = params.get("id");
 
+const removeButton =
+    document.getElementById("remove-patient");
 
-/* Calculate Patient Age */
+const removeError =
+    document.getElementById("remove-error");
+
+let currentPatient = null;
+
+
+/* ========================================
+   Calculate Patient Age
+   ======================================== */
 
 function calculateAge(dob) {
 
@@ -28,7 +38,9 @@ function calculateAge(dob) {
 }
 
 
-/* Display Patient Profile */
+/* ========================================
+   Display Patient Profile
+   ======================================== */
 
 async function showPatientProfile() {
 
@@ -45,7 +57,9 @@ async function showPatientProfile() {
 
     try {
 
-        const patient = await getPatient(patientId);
+        currentPatient = await getPatient(patientId);
+
+        const patient = currentPatient;
 
         document.getElementById("patient-name").textContent =
             patient.name;
@@ -79,6 +93,63 @@ async function showPatientProfile() {
         errorMessage.hidden = false;
     }
 }
+
+
+/* ========================================
+   Remove Patient
+   ======================================== */
+
+removeButton.addEventListener("click", async function () {
+
+    if (!currentPatient) {
+
+        return;
+    }
+
+    removeError.hidden = true;
+
+
+    // Confirm removal
+
+    const confirmed = window.confirm(
+        `Remove ${currentPatient.name} ` +
+        `(Patient ID: ${patientId})?\n\n` +
+        "This patient will be removed from the active " +
+        "patient list, but their stored records " +
+        "will be preserved."
+    );
+
+    if (!confirmed) {
+
+        return;
+    }
+
+
+    // Prevent repeated submissions
+
+    removeButton.disabled = true;
+    removeButton.textContent = "Removing...";
+
+
+    try {
+
+        await removePatient(patientId);
+
+        window.location.replace("patients.html");
+
+    } catch (error) {
+
+        removeError.textContent =
+            error.message || "Unable to remove patient.";
+
+        removeError.hidden = false;
+
+        removeButton.disabled = false;
+
+        removeButton.textContent = "Remove Patient";
+    }
+
+});
 
 
 showPatientProfile();

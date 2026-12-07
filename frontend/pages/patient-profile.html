@@ -9,7 +9,7 @@
 
     <link rel="stylesheet" href="../css/style.css">
 
-    <script src="../js/demo-patients.js" defer></script>
+    <script src="../js/api.js" defer></script>
     <script src="../js/patient-profile.js" defer></script>
 </head>
 
@@ -77,13 +77,27 @@
 
                 </div>
 
-                <button disabled>
-                    Start Assessment
-                </button>
+                <div class="profile-actions">
 
-                <button disabled>
-                    Edit Profile
-                </button>
+                    <div class="primary-actions">
+
+                        <button disabled>
+                            Start Assessment
+                        </button>
+
+                        <button disabled>
+                            Edit Profile
+                        </button>
+
+                    </div>
+
+                    <button type="button" id="remove-patient" class="danger-button">
+                        Remove Patient
+                    </button>
+
+                </div>
+
+                <p id="remove-error" class="form-error" role="alert" hidden></p>
 
             </div>
 

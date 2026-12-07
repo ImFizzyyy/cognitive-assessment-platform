@@ -15,6 +15,9 @@
     --text-primary: #263330;
     --text-secondary: #53605e;
     --disabled: #b5bfbc;
+
+    --danger: #a33a3a;
+    --danger-light: #fbeeee;
 }
 
 
@@ -628,4 +631,89 @@ main.welcome-container {
     .form-actions button {
         width: 100%;
     }
+}
+
+
+/* ========================================
+   Patient Profile Actions
+   ======================================== */
+
+.profile-actions {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    padding-top: 20px;
+
+    border-top: 1px solid var(--border);
+}
+
+.primary-actions {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 12px;
+}
+
+
+/* ========================================
+   Destructive Actions
+   ======================================== */
+
+button.danger-button {
+    background: var(--surface);
+    color: var(--danger);
+
+    border: 1px solid var(--danger);
+}
+
+button.danger-button:hover:not(:disabled) {
+    background: var(--danger-light);
+}
+
+button.danger-button:disabled {
+    background: var(--disabled);
+    color: var(--text-primary);
+
+    border-color: var(--disabled);
+}
+
+#remove-error {
+    margin-top: 16px;
+}
+
+
+/* ========================================
+   Responsive Patient Actions
+   ======================================== */
+
+@media (max-width: 600px) {
+
+    .profile-actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .primary-actions {
+        flex-direction: column;
+    }
+
+    .profile-actions button {
+        width: 100%;
+    }
+
+}
+
+
+/* Form Validation Errors */
+
+.card .form-error {
+    color: var(--danger);
+    font-size: 14px;
+    font-weight: 500;
+    white-space: pre-line;
 }

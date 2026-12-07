@@ -1,15 +1,35 @@
 
+/* ========================================
+   API Request
+   ======================================== */
+
 async function apiRequest(endpoint, options = {}) {
 
-    const response = await fetch(endpoint, options);
+    const response = await fetch(endpoint, {
+        cache: "no-store",
+        ...options
+    });
 
-    const data = await response.json();
+    if (response.status === 204) {
+        return null;
+    }
+
+    const data = await response.json().catch(() => null);
 
     if (!response.ok) {
 
-        const message = typeof data.detail === "string"
-            ? data.detail
-            : `Request failed (${response.status}).`;
+        let message = `Request failed (${response.status}).`;
+
+        if (typeof data?.detail === "string") {
+
+            message = data.detail;
+
+        } else if (Array.isArray(data?.detail)) {
+
+            message = data.detail
+                .map(error => error.msg)
+                .join("\n");
+        }
 
         throw new Error(message);
     }
@@ -47,6 +67,18 @@ async function createPatient(patient) {
         },
 
         body: JSON.stringify(patient)
+
+    });
+}
+
+
+/* Remove patient */
+
+async function removePatient(patientId) {
+
+    return apiRequest(`/patients/${patientId}`, {
+
+        method: "DELETE"
 
     });
 }

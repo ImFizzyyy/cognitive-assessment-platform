@@ -6,16 +6,33 @@ const errorMessage = document.getElementById("form-error");
 const submitButton = form.querySelector('button[type="submit"]');
 
 
-/* Prevent Future Dates of Birth */
+
+/* ========================================
+   Date of Birth Restrictions
+   ======================================== */
+
+const MAX_AGE_DAYS = 44724;
 
 const today = new Date();
 
-const year = today.getFullYear();
-const month = String(today.getMonth() + 1).padStart(2, "0");
-const day = String(today.getDate()).padStart(2, "0");
+const dobInput = document.getElementById("dob");
 
-document.getElementById("dob").max =
-    `${year}-${month}-${day}`;
+const currentDate = new Date(Date.UTC(
+    today.getFullYear(),
+    today.getMonth(),
+    today.getDate()
+));
+
+const earliestDate = new Date(currentDate);
+
+earliestDate.setUTCDate(
+    earliestDate.getUTCDate() - MAX_AGE_DAYS
+);
+
+dobInput.max = currentDate.toISOString().slice(0, 10);
+
+dobInput.min = earliestDate.toISOString().slice(0, 10);
+
 
 
 /* Register Patient */
