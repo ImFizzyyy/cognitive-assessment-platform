@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register Patient | Cognitive Assessment Platform</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <script src="../js/demo-patients.js" defer></script>
+    <script src="../js/register-patient.js" defer></script>
+</head>
+
+<body>
+
+    <header>
+        <h2>Cognitive Assessment Platform</h2>
+
+        <nav>
+            <a href="dashboard.html" class="button">
+                Dashboard
+            </a>
+
+            <a href="patients.html" class="button">
+                Patients
+            </a>
+        </nav>
+    </header>
+
+    <main class="registration-container">
+
+        <h1>Register Patient</h1>
+
+        <p class="subtitle">
+            Create a new patient profile.
+        </p>
+
+        <p class="subtitle">
+            Development prototype — use fictional patient data only.
+        </p>
+
+        <div class="card">
+
+            <h2>Patient Information</h2>
+
+            <form id="patient-form" class="patient-form" method="post">
+
+                <!-- Full Name -->
+
+                <div class="form-group">
+
+                    <label for="full-name">
+                        Full Name *
+                    </label>
+
+                    <input type="text" id="full-name" name="fullName" placeholder="Enter patient's full name" required>
+
+                </div>
+
+
+                <!-- Date of Birth and Gender -->
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="dob">
+                            Date of Birth *
+                        </label>
+
+                        <input type="date" id="dob" name="dob" required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="gender">
+                            Gender
+                        </label>
+
+                        <select id="gender" name="gender">
+
+                            <option value="">Select gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                            <option value="Not specified">Not specified</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Education -->
+
+                <div class="form-group">
+
+                    <label for="education">
+                        Education Level
+                    </label>
+
+                    <select id="education" name="education">
+
+                        <option value="">Select education level</option>
+
+                        <option>No formal education</option>
+                        <option>Primary School</option>
+                        <option>Secondary School</option>
+                        <option>High School</option>
+                        <option>Vocational Education</option>
+                        <option>Bachelor's Degree</option>
+                        <option>Master's Degree</option>
+                        <option>Doctorate</option>
+                        <option>Other</option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Diagnosis -->
+
+                <div class="form-group">
+
+                    <label for="diagnosis">
+                        Diagnosis (Optional)
+                    </label>
+
+                    <textarea id="diagnosis" name="diagnosis" rows="4"
+                        placeholder="Enter diagnosis, if applicable"></textarea>
+
+                </div>
+
+
+                <!-- Error Message -->
+
+                <p id="form-error" class="form-error" role="alert" hidden>
+                </p>
+
+
+                <!-- Form Actions -->
+
+                <div class="form-actions">
+
+                    <a href="patients.html" class="button secondary-button">
+
+                        Cancel
+
+                    </a>
+
+                    <button type="submit">
+                        Register Patient
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>

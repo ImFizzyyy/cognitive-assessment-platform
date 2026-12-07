@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Patient Profile | Cognitive Assessment Platform</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <script src="../js/demo-patients.js" defer></script>
+    <script src="../js/patient-profile.js" defer></script>
+</head>
+
+<body>
+
+    <header>
+        <h2>Cognitive Assessment Platform</h2>
+
+        <nav>
+            <a href="dashboard.html" class="button">
+                Dashboard
+            </a>
+
+            <a href="patients.html" class="button">
+                Patients
+            </a>
+        </nav>
+    </header>
+
+    <main>
+
+        <h1>Patient Profile</h1>
+
+        <p class="subtitle">
+            View patient information and assessment history.
+        </p>
+
+        <div id="patient-profile" hidden>
+
+            <div class="card">
+
+                <h2 id="patient-name"></h2>
+
+                <div class="patient-information">
+
+                    <p>
+                        <strong>Patient ID:</strong>
+                        <span id="patient-id"></span>
+                    </p>
+
+                    <p>
+                        <strong>Date of Birth:</strong>
+                        <span id="patient-dob"></span>
+                    </p>
+
+                    <p>
+                        <strong>Age:</strong>
+                        <span id="patient-age"></span>
+                    </p>
+
+                    <p>
+                        <strong>Gender:</strong>
+                        <span id="patient-gender"></span>
+                    </p>
+
+                    <p>
+                        <strong>Education:</strong>
+                        <span id="patient-education"></span>
+                    </p>
+
+                    <p>
+                        <strong>Diagnosis:</strong>
+                        <span id="patient-diagnosis"></span>
+                    </p>
+
+                </div>
+
+                <button disabled>
+                    Start Assessment
+                </button>
+
+                <button disabled>
+                    Edit Profile
+                </button>
+
+            </div>
+
+            <h2>Assessment History</h2>
+
+            <div class="card" id="assessment-history">
+
+                <p>No previous assessments.</p>
+
+            </div>
+
+        </div>
+
+        <p id="error-message" hidden>
+            Patient not found.
+        </p>
+
+        <p>
+            <a href="patients.html" class="button">
+                Back to Patients
+            </a>
+        </p>
+
+    </main>
+
+</body>
+
+</html>
